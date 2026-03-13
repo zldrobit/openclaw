@@ -22,6 +22,7 @@ Native companion apps for Windows are also planned; the Gateway is recommended v
 - Android: [Android](/platforms/android)
 - Windows: [Windows](/platforms/windows)
 - Linux: [Linux](/platforms/linux)
+- FreeBSD: [FreeBSD](/platforms/freebsd)
 
 ## VPS & hosting
 
@@ -51,3 +52,4 @@ The service target depends on OS:
 
 - macOS: LaunchAgent (`ai.openclaw.gateway` or `ai.openclaw.<profile>`; legacy `com.openclaw.*`)
 - Linux/WSL2: systemd user service (`openclaw-gateway[-<profile>].service`)
+- FreeBSD: rc.d service (`/usr/local/etc/rc.d/openclaw_gateway`)

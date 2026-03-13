@@ -2,6 +2,7 @@
 export const GATEWAY_LAUNCH_AGENT_LABEL = "ai.openclaw.gateway";
 export const GATEWAY_SYSTEMD_SERVICE_NAME = "openclaw-gateway";
 export const GATEWAY_WINDOWS_TASK_NAME = "OpenClaw Gateway";
+export const GATEWAY_FREEBSD_SERVICE_NAME = "openclaw_gateway";
 export const GATEWAY_SERVICE_MARKER = "openclaw";
 export const GATEWAY_SERVICE_KIND = "gateway";
 export const NODE_LAUNCH_AGENT_LABEL = "ai.openclaw.node";
@@ -57,6 +58,14 @@ export function resolveGatewayWindowsTaskName(profile?: string): string {
     return GATEWAY_WINDOWS_TASK_NAME;
   }
   return `OpenClaw Gateway (${normalized})`;
+}
+
+export function resolveGatewayFreebsdServiceName(profile?: string): string {
+  const suffix = resolveGatewayProfileSuffix(profile);
+  if (!suffix) {
+    return GATEWAY_FREEBSD_SERVICE_NAME;
+  }
+  return `openclaw_gateway${suffix.replace(/-/g, "_")}`;
 }
 
 export function formatGatewayServiceDescription(params?: {

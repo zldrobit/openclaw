@@ -8,6 +8,15 @@ import {
   uninstallLaunchAgent,
 } from "./launchd.js";
 import {
+  installFreebsdService,
+  isFreebsdServiceEnabled,
+  readFreebsdServiceCommand,
+  readFreebsdServiceRuntime,
+  restartFreebsdService,
+  stopFreebsdService,
+  uninstallFreebsdService,
+} from "./rcd.js";
+import {
   installScheduledTask,
   isScheduledTaskInstalled,
   readScheduledTaskCommand,
@@ -91,7 +100,7 @@ export function describeGatewayServiceRestart(
   };
 }
 
-type SupportedGatewayServicePlatform = "darwin" | "linux" | "win32";
+type SupportedGatewayServicePlatform = "darwin" | "freebsd" | "linux" | "win32";
 
 const GATEWAY_SERVICE_REGISTRY: Record<SupportedGatewayServicePlatform, GatewayService> = {
   darwin: {
@@ -105,6 +114,18 @@ const GATEWAY_SERVICE_REGISTRY: Record<SupportedGatewayServicePlatform, GatewayS
     isLoaded: isLaunchAgentLoaded,
     readCommand: readLaunchAgentProgramArguments,
     readRuntime: readLaunchAgentRuntime,
+  },
+  freebsd: {
+    label: "rc.d",
+    loadedText: "installed",
+    notLoadedText: "not installed",
+    install: ignoreInstallResult(installFreebsdService),
+    uninstall: uninstallFreebsdService,
+    stop: stopFreebsdService,
+    restart: restartFreebsdService,
+    isLoaded: isFreebsdServiceEnabled,
+    readCommand: readFreebsdServiceCommand,
+    readRuntime: readFreebsdServiceRuntime,
   },
   linux: {
     label: "systemd",
